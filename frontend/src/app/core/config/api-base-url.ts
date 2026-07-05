@@ -1,0 +1,1 @@
+export const apiBaseUrl = 'http://localhost:5161/api';

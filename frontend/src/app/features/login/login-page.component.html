@@ -1,0 +1,25 @@
+<section class="login-card">
+  <div>
+    <h2>Sign in to your workspace</h2>
+  </div>
+
+  <form [formGroup]="loginForm" class="login-form" (ngSubmit)="submit()">
+    <label>
+      <span>Email</span>
+      <input type="email" formControlName="email" placeholder="you@example.com" />
+    </label>
+
+    <label>
+      <span>Password</span>
+      <input type="password" formControlName="password" placeholder="Minimum 8 characters" />
+    </label>
+
+    @if (errorMessage()) {
+      <p class="error-message">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'Signing in...' : 'Continue' }}
+    </button>
+  </form>
+</section>

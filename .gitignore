@@ -1,0 +1,36 @@
+# Build outputs
+bin/
+obj/
+out/
+
+# .NET user files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+logs/
+
+# VS Code local settings
+.vscode/*
+!.vscode/extensions.json
+
+# Node/Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+frontend/.cache/
+frontend/npm-debug.log*
+frontend/yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local database artifacts
+*.db
+*.db-shm
+*.db-wal

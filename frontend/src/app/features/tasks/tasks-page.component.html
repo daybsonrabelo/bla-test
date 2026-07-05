@@ -1,0 +1,111 @@
+<section class="tasks-board">
+  <div class="tasks-board__header">
+    <div>
+      <p class="section-label">Overview</p>
+      <h2>Your task board</h2>
+    </div>
+    <div class="tasks-board__actions">
+      <button type="button" class="secondary-button" (click)="cancelEdit()">Reset form</button>
+      <button type="button" (click)="logout()">Sign out</button>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+    @for (item of taskSummary(); track item.label) {
+      <article class="summary-card">
+        <span>{{ item.label }}</span>
+        <strong>{{ item.value }}</strong>
+      </article>
+    }
+  </div>
+
+  <div class="tasks-layout">
+    <form #taskFormContainer class="task-form" [formGroup]="taskForm" (ngSubmit)="submit()">
+      <div>
+        <p class="section-label">{{ editingTaskId() ? 'Edit task' : 'Create task' }}</p>
+        <h3>{{ editingTaskId() ? 'Update the selected task' : 'Add a new task' }}</h3>
+      </div>
+
+      <label>
+        <span>Title</span>
+        <input #taskFormTitleInput type="text" formControlName="title" placeholder="Task title" />
+      </label>
+
+      <label>
+        <span>Description</span>
+        <textarea rows="4" formControlName="description" placeholder="Task description"></textarea>
+      </label>
+
+      <div class="task-form__row">
+        <label>
+          <span>Status</span>
+          <select formControlName="status">
+            @for (status of statusOptions; track status) {
+              <option [value]="status">{{ status }}</option>
+            }
+          </select>
+        </label>
+
+        <label>
+          <span>Due date</span>
+          <input type="date" formControlName="dueDate" />
+        </label>
+      </div>
+
+      @if (errorMessage()) {
+        <p class="error-message">{{ errorMessage() }}</p>
+      }
+
+      <button type="submit" [disabled]="isSaving()">
+        {{ isSaving() ? 'Saving...' : editingTaskId() ? 'Update task' : 'Create task' }}
+      </button>
+    </form>
+
+    <section class="task-list">
+      <div class="task-list__header">
+        <div>
+          <p class="section-label">Tasks</p>
+          <h3>Current tasks</h3>
+        </div>
+        @if (isLoading()) {
+          <span class="status-text">Loading...</span>
+        }
+      </div>
+
+      @if (!isLoading() && tasks().length === 0) {
+        <p class="status-text">No tasks available for this account yet.</p>
+      }
+
+      <div class="task-cards">
+        @for (task of tasks(); track task.id) {
+          <article class="task-card">
+            <div class="task-card__meta">
+              <span class="task-card__status">{{ task.status }}</span>
+              <span>Due {{ task.dueDate | date:'mediumDate' }}</span>
+            </div>
+            <h4>{{ task.title }}</h4>
+            <p>{{ task.description }}</p>
+            <div class="task-card__actions">
+              <button type="button" class="secondary-button" (click)="beginEdit(task)">Edit</button>
+              <button type="button" class="secondary-button" (click)="markAsDone(task)">Mark done</button>
+              <button type="button" class="danger-button" (click)="openDeleteModal(task)">Delete</button>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  </div>
+
+  @if (pendingDeleteTask(); as taskToDelete) {
+    <div class="delete-modal-backdrop" (click)="closeDeleteModal()">
+      <section class="delete-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+        <h3 id="delete-modal-title">Delete task?</h3>
+        <p>This action will permanently remove <strong>{{ taskToDelete.title }}</strong>.</p>
+        <div class="delete-modal__actions">
+          <button type="button" class="secondary-button" (click)="closeDeleteModal()">Cancel</button>
+          <button type="button" class="danger-button" (click)="confirmDelete()">Delete</button>
+        </div>
+      </section>
+    </div>
+  }
+</section>

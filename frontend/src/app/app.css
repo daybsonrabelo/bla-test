@@ -1,0 +1,58 @@
+:host {
+	display: block;
+}
+
+.shell {
+	min-height: 100dvh;
+	padding: 32px;
+	background:
+		radial-gradient(circle at top left, rgba(248, 190, 78, 0.28), transparent 28%),
+		radial-gradient(circle at right, rgba(214, 80, 67, 0.22), transparent 26%),
+		linear-gradient(180deg, #f7f1e8 0%, #efe4d1 100%);
+}
+
+.shell__header {
+	display: flex;
+	justify-content: space-between;
+	gap: 24px;
+	align-items: end;
+	margin: 0 auto 32px;
+	max-width: 1080px;
+}
+
+.shell__eyebrow {
+	margin: 0 0 8px;
+	text-transform: uppercase;
+	letter-spacing: 0.18em;
+	font-size: 0.78rem;
+	color: #8a5a3c;
+}
+
+h1 {
+	margin: 0;
+	font-size: clamp(2.5rem, 6vw, 4.8rem);
+	line-height: 0.95;
+	color: #23150f;
+}
+
+.shell__subtitle {
+	margin: 12px 0 0;
+	max-width: 38rem;
+	color: #5f4739;
+}
+
+.shell__content {
+	margin: 0 auto;
+	max-width: 1080px;
+}
+
+@media (max-width: 720px) {
+	.shell {
+		padding: 20px;
+	}
+
+	.shell__header {
+		align-items: start;
+		flex-direction: column;
+	}
+}

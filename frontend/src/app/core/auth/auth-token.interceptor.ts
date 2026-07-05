@@ -1,0 +1,18 @@
+import { HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { AuthStoreService } from './auth-store.service';
+
+export const authTokenInterceptor: HttpInterceptorFn = (request, next) => {
+  const authStore = inject(AuthStoreService);
+  const token = authStore.token();
+
+  if (!token) {
+    return next(request);
+  }
+
+  return next(request.clone({
+    setHeaders: {
+      Authorization: `Bearer ${token}`
+    }
+  }));
+};

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Bla.TaskManager.Api/Bla.TaskManager.Api.csproj" />
+    <Project Path="src/Bla.TaskManager.Application/Bla.TaskManager.Application.csproj" />
+    <Project Path="src/Bla.TaskManager.Domain/Bla.TaskManager.Domain.csproj" />
+    <Project Path="src/Bla.TaskManager.Infrastructure/Bla.TaskManager.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Bla.TaskManager.UnitTests/Bla.TaskManager.UnitTests.csproj" />
+  </Folder>
+</Solution>
