@@ -88,3 +88,8 @@ npm run build
 - SQLite is used as the local data store and the database file is created automatically on API startup.
 - CORS is enabled for `http://localhost:4200` to support the Angular development server.
 - A transitive SQLite package vulnerability warning is currently reported by NuGet in this environment and should be reviewed before production use.
+
+## Documentation
+
+- AI interaction summary: `docs/GENAI_INTERACTION_SUMMARY.md`
+- User story: `docs/USER_STORY.md`
